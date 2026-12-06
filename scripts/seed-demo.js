@@ -13,7 +13,7 @@ const { addDays } = require('../src/lib/time');
 const { todayIn } = require('../src/lib/util');
 const app = require('../src/app');
 
-const EMAIL = (process.env.DEMO_EMAIL || 'demo@lockeryard.vn').toLowerCase();
+const EMAIL = (process.env.DEMO_EMAIL || 'adminlocker@gmail.com').toLowerCase();
 const PASSWORD = process.env.DEMO_PASSWORD || 'Demo12345';
 let base = '';
 let token = '';
