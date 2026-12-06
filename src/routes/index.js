@@ -26,19 +26,19 @@ authed.use(authenticate);
 authed.use('/me', me);
 // Literal paths are registered before `/:id` ones (units/no-access, contracts/overdue, waitlist/match): modules with
 // literal routes come first, `/contracts` and the unit routes come after them.
-const mount = (path, mod) => authed.use(path, require(mod));
-mount('/', './site');
-mount('/', './ops');
-mount('/', './units');
-mount('/tenants', './tenants');
-mount('/', './crm');
-mount('/', './contractOps');
-mount('/contracts', './contracts');
-mount('/', './billing');
-mount('/', './staff');
-mount('/', './retail');
-mount('/', './alerts');
-mount('/', './reports');
+const mount = (path, router) => authed.use(path, router);
+mount('/', require('./site'));
+mount('/', require('./ops'));
+mount('/', require('./units'));
+mount('/tenants', require('./tenants'));
+mount('/', require('./crm'));
+mount('/', require('./contractOps'));
+mount('/contracts', require('./contracts'));
+mount('/', require('./billing'));
+mount('/', require('./staff'));
+mount('/', require('./retail'));
+mount('/', require('./alerts'));
+mount('/', require('./reports'));
 api.use(authed);
 
 module.exports = api;
