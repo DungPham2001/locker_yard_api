@@ -1,17 +1,22 @@
-# locker_yard
+# LockerYard API
 
-A new Flutter project.
+Backend Node.js (Express 5 + TypeScript + PostgreSQL) theo `docs/LockerYard-API.md`.
 
-## Getting Started
+```bash
+npm install
+npm run dev        # không có DATABASE_URL → dùng PGlite nhúng, lưu ở .pgdata (chỉ để dev)
+npm test           # test tích hợp, chạy trên PGlite trong RAM
+npm run build && DATABASE_URL=postgres://... JWT_SECRET=... npm start   # production dùng PostgreSQL thật
+```
 
-This project is a starting point for a Flutter application.
+Biến môi trường: `DATABASE_URL`, `JWT_SECRET` (bắt buộc ở production), `PORT`, `MIN_APP_VERSION`.
+Migration chạy tự động khi khởi động (`src/db/migrations`).
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Cấu trúc
+- `src/lib/table.ts`: tầng truy cập dữ liệu chung, mọi câu lệnh tự gắn `account_id`.
+- `src/lib/idempotency.ts`: bọc các POST ghi sổ (`Idempotency-Key`).
+- `src/modules/*`: auth/me, site, units, tenants, crm (giữ chỗ, khách, báo giá, ưu đãi), contracts + contract-ops (gia hạn, chuyển, trả, ân hạn),
+  billing (phiếu, thu tiền, cọc, ca), staff, ops (ra vào, sự cố, cơ sở vật chất, todos, tìm kiếm, nhập liệu), retail (kho, bán hàng, dịch vụ),
+  alerts, reports (tổng quan, doanh thu, báo cáo, xuất dữ liệu).
+- `src/jobs.ts`: tác vụ định kỳ (nhả giữ chỗ hết hạn, hợp đồng hết kỳ → ân hạn), chạy mỗi phút trong tiến trình máy chủ.
+- `npm run seed:review`: tạo tài khoản thử cho người duyệt Google Play (`REVIEW_EMAIL`, `REVIEW_PASSWORD`).
